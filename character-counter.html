@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live Character Counter</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f172a; color: #e2e8f0; padding: 1.5rem;
+  }
+  .card {
+    width: 100%; max-width: 32rem; background: #1e293b; border: 1px solid #334155;
+    border-radius: 12px; padding: 1.5rem;
+  }
+  h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+  textarea {
+    width: 100%; min-height: 160px; padding: .75rem; border-radius: 8px;
+    border: 1px solid #334155; background: #0f172a; color: inherit;
+    font: inherit; resize: vertical;
+  }
+  .row { display: flex; justify-content: space-between; margin-top: .5rem; font-size: .875rem; color: #94a3b8; }
+  .over { color: #f87171; font-weight: 600; }
+  a { color: #60a5fa; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Live Character Counter</h1>
+    <textarea id="text" placeholder="Start typing..."></textarea>
+    <div class="row">
+      <span id="status">0 / 200 characters</span>
+      <a href="/">← Back</a>
+    </div>
+  </div>
+  <script>
+    const MAX = 200;
+    const ta = document.getElementById("text");
+    const status = document.getElementById("status");
+    ta.setAttribute("maxlength", MAX);
+    ta.addEventListener("input", () => {
+      const n = ta.value.length;
+      status.textContent = n + " / " + MAX + " characters";
+      status.classList.toggle("over", n >= MAX);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Number Guessing Game</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f172a; color: #e2e8f0; padding: 1.5rem;
+  }
+  .card {
+    width: 100%; max-width: 28rem; background: #1e293b; border: 1px solid #334155;
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+  }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  p.hint { margin: 0 0 1rem; color: #94a3b8; font-size: .9rem; }
+  form { display: flex; gap: .5rem; justify-content: center; }
+  input {
+    width: 5rem; padding: .6rem; border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; color: inherit; font: inherit; text-align: center;
+  }
+  button {
+    padding: .6rem 1rem; border-radius: 8px; border: 0; cursor: pointer;
+    font: inherit; font-weight: 600; background: #3b82f6; color: #fff;
+  }
+  button.reset { background: #475569; margin-top: .75rem; }
+  #feedback { margin-top: 1rem; min-height: 1.5rem; font-weight: 600; }
+  .low { color: #f59e0b; }
+  .high { color: #f87171; }
+  .win { color: #34d399; }
+  #attempts { margin-top: .25rem; font-size: .85rem; color: #94a3b8; }
+  a { display: inline-block; margin-top: 1rem; color: #60a5fa; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number Guessing Game</h1>
+    <p class="hint">Guess a number between 1 and 10</p>
+    <form id="form">
+      <input id="guess" type="number" min="1" max="10" required />
+      <button type="submit">Guess</button>
+    </form>
+    <div id="feedback"></div>
+    <div id="attempts">Attempts: 0</div>
+    <button class="reset" id="reset" type="button">New game</button>
+    <br /><a href="/">← Back</a>
+  </div>
+  <script>
+    let target, attempts;
+    const form = document.getElementById("form");
+    const input = document.getElementById("guess");
+    const feedback = document.getElementById("feedback");
+    const attemptsEl = document.getElementById("attempts");
+
+    function reset() {
+      target = Math.floor(Math.random() * 10) + 1;
+      attempts = 0;
+      feedback.textContent = "";
+      feedback.className = "";
+      attemptsEl.textContent = "Attempts: 0";
+      input.disabled = false;
+      input.value = "";
+      input.focus();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = Number(input.value);
+      if (!Number.isInteger(n) || n < 1 || n > 10) {
+        feedback.textContent = "Enter a number from 1 to 10";
+        feedback.className = "high";
+        return;
+      }
+      attempts++;
+      attemptsEl.textContent = "Attempts: " + attempts;
+      if (n < target) { feedback.textContent = "Too low"; feedback.className = "low"; }
+      else if (n > target) { feedback.textContent = "Too high"; feedback.className = "high"; }
+      else {
+        feedback.textContent = "Correct! 🎉 (in " + attempts + " tries)";
+        feedback.className = "win";
+        input.disabled = true;
+      }
+      input.select();
+    });
+
+    document.getElementById("reset").addEventListener("click", reset);
+    reset();
+  </script>
+</body>
+</html>
